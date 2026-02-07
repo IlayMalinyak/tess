@@ -1,0 +1,6 @@
+QLP_HEALPIX/
+TGLC/
+__pycache__/
+catalogs/
+figs/
+*.csv
