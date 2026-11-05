@@ -173,7 +173,16 @@ def query_gaia_batch_robust(source_ids):
 def enrich_tess_index(input_csv, output_csv, tiny_test=False, processes=4, previous_enriched=None):
     print(f"Loading {input_csv}...")
     # Force string dtype for IDs to prevent auto-float conversion and precision loss
-    df = pd.read_csv(input_csv, dtype={'gaia_dr3_id': str, 'TIC_ID': int})
+    # gaia_dr3_id may not exist if create_hdf5_index.py was run without --meta_csv
+    dtype_spec = {'TIC_ID': int}
+    # Peek at columns to check if gaia_dr3_id exists
+    peek_cols = pd.read_csv(input_csv, nrows=0).columns
+    if 'gaia_dr3_id' in peek_cols:
+        dtype_spec['gaia_dr3_id'] = str
+    df = pd.read_csv(input_csv, dtype=dtype_spec)
+    if 'gaia_dr3_id' not in df.columns:
+        print("WARNING: 'gaia_dr3_id' column not found in index. Creating empty column (will be filled via MAST).")
+        df['gaia_dr3_id'] = np.nan
     
     if tiny_test:
         print("TINY_TEST MODE: Selecting first 1000 rows with missing/corrupt Gaia IDs.")

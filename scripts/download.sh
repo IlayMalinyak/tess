@@ -5,8 +5,7 @@
 #SBATCH --cpus-per-task=64
 #SBATCH --mem=64G
 #SBATCH --array=0-4                # 5 jobs: 0, 1, 2, 3, 4
-#SBATCH --mail-type=end
-#SBATCH --mail-user=ilay.kamai@campus.technion.ac.il
+#SBATCH --mail-type=NONE
 #SBATCH --qos=basic
 
 # Create logs directory if it doesn't exist
